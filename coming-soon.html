@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Splastik — Coming soon</title>
+    <meta name="theme-color" content="#f6e14e" />
+    <meta name="robots" content="noindex" />
+    <!--
+      Standalone coming-soon placeholder. Completely independent of index.html
+      and script.js: all styling is inline in this file, the only external
+      dependency is the Google Fonts import (same families as the main site).
+      The logo is referenced as logo.svg (flat in the same folder) so the
+      final logo can be dropped in without touching this page.
+    -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@62..100,800..900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+      :root {
+        --paper: #f6e14e;
+        --ink: #3a3618;
+        --lime: #f5f4dc;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: 'IBM Plex Mono', monospace;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        /* Subtle signature dot grid (same recipe as the main site's surfaces,
+           softened for the page background). The background-position animation
+           moves exactly one tile height (15px) per cycle with a linear timing
+           function, so the loop is seamless: an endless slow vertical scroll. */
+        background-image: radial-gradient(rgb(58 54 24 / 41%) 0.65px, transparent 0.6px);
+        background-size: 15px 15px;
+        animation: dot-scroll 3s linear infinite;
+      }
+
+      @keyframes dot-scroll {
+        from { background-position: 0 0; }
+        to { background-position: 0 15px; }
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .logo {
+        height: 170px;
+        width: auto;
+        display: block;
+      }
+
+      .wordmark {
+        margin-top: 26px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 6px;
+      }
+
+      h1 {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-stretch: 75%;
+        font-size: clamp(56px, 13vw, 150px);
+        line-height: 0.95;
+        letter-spacing: -3px;
+        margin: 34px 0 0;
+        text-transform: uppercase;
+      }
+
+      /* Second headline line gets the site's signature white-wash highlight
+         block, matching h1>span on the main site's headings. */
+      h1 span {
+        background: var(--lime);
+        padding: 0 14px;
+        display: inline-block;
+        margin-top: 6px;
+      }
+
+      .tagline {
+        margin-top: 44px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="logo-soon.svg" alt="" />
+      <div class="wordmark">SPLASTIK</div>
+      <h1>Coming<br /><span>Soon.</span></h1>
+      <div class="tagline">3D PRINTABLE TOYS</div>
+    </main>
+  </body>
+</html>
